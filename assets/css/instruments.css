@@ -1,0 +1,77 @@
+/* Small, functional instruments rather than decorative telemetry. */
+.hero { padding-block: 48px; }
+.hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: 36px; }
+.hero h1 { font-size: clamp(38px, 5.45vw, 76px); }
+.hero .intro { margin-top: 28px; max-width: 470px; font-size: clamp(19px, 1.7vw, 23px); }
+.hero-links { margin-top: 28px; flex-wrap: wrap; }
+.hero-domains { margin: 32px 0 0; color: var(--muted); font: 10px/1.8 var(--mono); letter-spacing: .04em; }
+.control-plane { margin: 0; background: #142027; color: #edf3f4; padding: 20px; border: 1px solid #34454d; }
+.instrument-heading, .control-plane figcaption { display: flex; justify-content: space-between; gap: 12px; font: 10px/1.6 var(--mono); }
+.instrument-heading { color: #bbcacd; text-transform: uppercase; letter-spacing: .08em; }
+.instrument-index { color: #c7eca9; }
+.helm-stage { position: relative; width: 100%; aspect-ratio: 1; margin-block: 12px; }
+.helm-reticle { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #60757e; stroke-width: 1; }
+.reticle-axis { stroke: #34454d; stroke-dasharray: 3 6; }
+.reticle-ticks { stroke-width: 7; stroke-dasharray: 1 10; }
+.reticle-inner { stroke: #34454d; stroke-dasharray: 4 6; }
+.reticle-corners { stroke: #a5b8c1; }
+.helm-rotor { position: absolute; width: 70%; height: 70%; top: 15%; left: 15%; transform-origin: 50.11% 51.51%; will-change: transform; }
+.helm-orbit { position: absolute; inset: 15.8%; border: 1px solid #60757e; border-radius: 50%; }
+.helm-orbit i { position: absolute; width: 7px; height: 7px; background: #c7eca9; top: 50%; left: -4px; margin-top: -3px; border: 1px solid #142027; }
+.helm-orbit i + i { left: auto; right: -4px; }
+.orbit-label { position: absolute; font: 9px var(--mono); color: #bbcacd; padding: 4px; background: #142027; }
+.orbit-north { top: 3%; left: 50%; transform: translateX(-50%); }
+.orbit-south { bottom: 3%; left: 50%; transform: translateX(-50%); }
+.orbit-west { left: -1%; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+.orbit-east { right: -1%; top: 50%; transform: translateY(-50%) rotate(90deg); }
+.control-plane figcaption { padding-top: 14px; border-top: 1px solid #34454d; color: #bbcacd; font-size: 9px; }
+.motion-hint { color: #c7eca9; white-space: nowrap; }
+.instrument-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--line); color: var(--ink); background: transparent; padding: 10px 14px; min-height: 44px; font: 11px/1.5 var(--mono); cursor: pointer; }
+.instrument-button:hover { background: var(--surface); border-color: var(--accent); }
+.instrument-button:disabled { opacity: .55; cursor: default; }
+.trace-controls { margin-top: 22px; display: grid; gap: 14px; }
+.trace-controls .instrument-button { color: #edf0e6; border-color: #68764f; justify-self: start; }
+.trace-controls .instrument-button:hover { background: #29351f; border-color: #d4f58b; }
+.trace-controls output { font: 11px/1.7 var(--mono); color: #b1bba4; min-height: 38px; }
+.diagram .context-node, .diagram .signal, .diagram .correlation { transition: background 180ms ease, border-color 180ms ease, color 180ms ease; }
+.diagram[data-step="1"] .context-node { border-color: #d4f58b; background: #29351f; }
+.diagram[data-step="2"] .signal { border-color: #d4f58b; background: #29351f; }
+.diagram[data-step="2"] .branches::before { background: #d4f58b; }
+.diagram[data-step="2"] .branches::after { border-color: #d4f58b; }
+.diagram[data-step="3"] .correlation { background: #29351f; outline: 1px solid #d4f58b; outline-offset: 9px; }
+.scroll-dock { position: fixed; right: 16px; bottom: 18px; z-index: 4; width: 48px; height: 48px; display: grid; place-items: center; background: #142027; border-radius: 50%; border: 1px solid #60757e; }
+.scroll-dock > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #c7eca9; stroke-width: 2; transform: rotate(-90deg); }
+.scroll-dock > svg circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.scroll-dock img { display: block; width: 30px; height: 30px; }
+.trace-controls[hidden], .scroll-dock[hidden] { display: none; }
+@media (max-width: 1000px) {
+  .hero-grid { gap: 24px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .control-plane { padding: 14px; }
+  .instrument-heading { font-size: 9px; }
+  .control-plane figcaption { flex-direction: column; gap: 3px; }
+  .orbit-label { font-size: 8px; }
+}
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero h1 { font-size: clamp(32px, 8.6vw, 60px); }
+  .hero .intro { margin-top: 24px; }
+  .hero-domains { margin-top: 22px; }
+  .control-plane { width: 100%; max-width: 440px; padding: 18px; }
+  .control-plane figcaption { flex-direction: row; gap: 8px; }
+  .orbit-label { font-size: 9px; }
+  .scroll-dock { width: 42px; height: 42px; right: 9px; bottom: 10px; }
+}
+@media (max-width: 360px) {
+  .control-plane { padding: 12px; }
+  .instrument-heading, .control-plane figcaption, .orbit-label { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .context-node, .diagram .signal, .diagram .correlation { transition: none; }
+  .motion-hint { display: none; }
+}
+@media print {
+  .control-plane, .scroll-dock, .trace-controls { display: none; }
+  .hero-grid { display: block; }
+  .hero h1 { font-size: 48px; }
+  .hero-domains { display: none; }
+}

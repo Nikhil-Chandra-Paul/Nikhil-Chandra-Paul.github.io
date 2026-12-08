@@ -15,10 +15,14 @@
   <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <title>Nikhil Bandhanadham | Platform Engineer</title>
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=3">
+  <link rel="stylesheet" href="assets/css/instruments.css?v=1">
+  <script src="assets/js/interaction-model.js" defer></script>
+  <script src="assets/js/instruments.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+
   <div class="wrap">
     <header class="header">
       <a class="wordmark" href="#top" aria-label="Nikhil Bandhanadham, home"><span class="monogram" aria-hidden="true">nb.</span><span class="wordmark-name">Nikhil<br>Bandhanadham</span></a>
@@ -34,20 +38,33 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="name">
-        <p class="eyebrow">Platform engineer</p>
         <div class="hero-grid">
-          <h1 id="name"><span>Nikhil</span> <span class="surname">Bandhanadham<span class="full-stop">.</span></span></h1>
-          <aside class="hero-aside" aria-label="Engineering focus">
-            <p class="rail-label">Working across</p>
-            <ul class="focus-list"><li>Compute platforms</li><li>Backend systems</li><li>Observability</li></ul>
-          </aside>
-        </div>
-        <div class="hero-bottom">
-          <p class="intro">I build compute platforms—and the tools that make them easier to operate.</p>
-          <div class="hero-links">
-            <a class="primary-link" href="#work">View projects <span class="arrow" aria-hidden="true">↓</span></a>
-            <a href="https://github.com/Nikhil-Chandra-Paul">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          <div class="hero-copy">
+            <p class="eyebrow">Platform engineer</p>
+            <h1 id="name"><span>Nikhil</span> <span class="surname">Bandhanadham<span class="full-stop">.</span></span></h1>
+            <p class="intro">I build compute platforms—and the tools that make them easier to operate.</p>
+            <div class="hero-links">
+              <a class="primary-link" href="#work">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
+              <a href="https://github.com/Nikhil-Chandra-Paul">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-domains">Compute / Backend / Observability</p>
           </div>
+          <figure class="control-plane" aria-labelledby="helm-caption">
+            <div class="instrument-heading"><span>Control plane</span><span class="instrument-index">01 / K8S</span></div>
+            <div class="helm-stage">
+              <svg class="helm-reticle" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <path class="reticle-axis" d="M200 12v376M12 200h376"/>
+                <circle cx="200" cy="200" r="183"/><circle class="reticle-ticks" cx="200" cy="200" r="172"/>
+                <circle class="reticle-inner" cx="200" cy="200" r="136"/>
+                <path class="reticle-corners" d="M27 67V27h40M333 27h40v40M373 333v40h-40M67 373H27v-40"/>
+              </svg>
+              <div class="helm-orbit" aria-hidden="true"><i></i><i></i></div>
+              <img class="helm-rotor" src="assets/kubernetes.svg" width="220" height="220" alt="Kubernetes">
+              <span class="orbit-label orbit-north">schedule</span><span class="orbit-label orbit-east">observe</span>
+              <span class="orbit-label orbit-south">reconcile</span><span class="orbit-label orbit-west">recover</span>
+            </div>
+            <figcaption id="helm-caption"><span>Kubernetes, at the helm.</span><span class="motion-hint">Scroll to steer ↓</span></figcaption>
+          </figure>
         </div>
       </section>
       <div class="current-strip"><p>Currently <strong>Platform Engineer at Booking.com</strong></p><p>Previously <strong>Arcesium</strong></p></div>
@@ -63,7 +80,7 @@
             <div class="project-tags">OpenTelemetry · Winston · OTLP</div>
             <a class="project-link" href="https://github.com/Nikhil-Chandra-Paul/nodejs-otel-log-trace-correlation">Explore the repository <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
-          <figure class="diagram" aria-labelledby="flow-caption">
+          <figure class="diagram" aria-labelledby="flow-caption" data-step="0">
             <figcaption class="diagram-caption" id="flow-caption">One context. Two signals.</figcaption>
             <div class="context-node"><small>INCOMING REQUEST</small>Active span context</div>
             <div class="branches">
@@ -71,7 +88,8 @@
               <div class="signal"><strong>Logs</strong><span>Winston<br>Custom OTLP transport</span></div>
             </div>
             <div class="correlation"><code>traceId + spanId</code><p>Shared identifiers connect<br>the log record to its span.</p></div>
-            <div class="source-note">A map of the demo’s export path—not a live dashboard.</div>
+            <div class="trace-controls" hidden><button class="instrument-button" id="trace-next" type="button">Step through the flow <span aria-hidden="true">→</span></button><output id="trace-step" aria-live="polite" aria-atomic="true">Ready for an incoming request.</output></div>
+            <div class="source-note">Interactive explanation of the demo’s export path—not live telemetry.</div>
           </figure>
         </article>
         <details class="transport-detail">
@@ -120,5 +138,6 @@ spanId: info.span_id,</code></pre>
     </main>
     <footer class="footer"><span>Nikhil Bandhanadham<br>Platform Engineer</span><a href="#top">Back to top <span class="arrow" aria-hidden="true">↑</span></a></footer>
   </div>
+  <a class="scroll-dock" href="#top" aria-label="Back to top" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/></svg><img src="assets/kubernetes.svg" width="24" height="24" alt=""></a>
 </body>
 </html>
