@@ -7,11 +7,12 @@
   <meta name="author" content="Nikhil Bandhanadham">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Nikhil Bandhanadham | Platform Engineer">
-  <meta property="og:description" content="Kubernetes platforms, backend systems and the tools that make them easier to operate.">
+  <meta property="og:description" content="Compute platforms, backend systems and the tools that make them easier to operate.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nikhil-chandra-paul.github.io/">
   <link rel="canonical" href="https://nikhil-chandra-paul.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <title>Nikhil Bandhanadham | Platform Engineer</title>
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/portfolio.css">
@@ -20,9 +21,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="header">
-      <a class="wordmark" href="#top" aria-label="Nikhil Bandhanadham, home">nb<span>.</span></a>
+      <a class="wordmark" href="#top" aria-label="Nikhil Bandhanadham, home"><span class="monogram" aria-hidden="true">nb.</span><span class="wordmark-name">Nikhil<br>Bandhanadham</span></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
+        <a href="#work">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" hidden>
@@ -34,63 +35,86 @@
     <main id="main">
       <section class="hero" aria-labelledby="name">
         <p class="eyebrow">Platform engineer</p>
-        <h1 id="name"><span>Nikhil</span> <span class="surname">Bandhanadham.</span></h1>
-        <p class="intro">I build compute platforms and the tools that make them easier to operate.</p>
-        <p class="current">Currently at <strong>Booking.com</strong> <span aria-hidden="true">&nbsp; / &nbsp;</span> Previously <strong>Arcesium</strong></p>
-        <div class="hero-links">
-          <a href="#work">View projects <span class="arrow" aria-hidden="true">↓</span></a>
-          <a href="https://github.com/Nikhil-Chandra-Paul">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="hero-grid">
+          <h1 id="name"><span>Nikhil</span> <span class="surname">Bandhanadham<span class="full-stop">.</span></span></h1>
+          <aside class="hero-aside" aria-label="Engineering focus">
+            <p class="rail-label">Working across</p>
+            <ul class="focus-list"><li>Compute platforms</li><li>Backend systems</li><li>Observability</li></ul>
+          </aside>
+        </div>
+        <div class="hero-bottom">
+          <p class="intro">I build compute platforms—and the tools that make them easier to operate.</p>
+          <div class="hero-links">
+            <a class="primary-link" href="#work">View projects <span class="arrow" aria-hidden="true">↓</span></a>
+            <a href="https://github.com/Nikhil-Chandra-Paul">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
+      <div class="current-strip"><p>Currently <strong>Platform Engineer at Booking.com</strong></p><p>Previously <strong>Arcesium</strong></p></div>
 
       <section class="section" id="work" aria-labelledby="work-title">
-        <h2 class="section-label" id="work-title"><span aria-hidden="true">01</span> Projects</h2>
+        <div class="section-heading"><h2 id="work-title">Projects</h2><p class="section-label">Code you can run</p></div>
         <article class="project">
-          <p class="project-type">Observability / Independent project</p>
-          <h3><a class="project-title" href="https://github.com/Nikhil-Chandra-Paul/nodejs-otel-log-trace-correlation">Connecting logs to traces <span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <p>A Node.js demo built from scratch to connect application logs with their request traces. OpenTelemetry carries the context; Winston captures the logs; a custom OTLP transport connects the two.</p>
-          <p class="project-note">Local tests cover correlation fields, concurrent async context isolation and timestamp encoding. No cloud account required. A focused demo, not a production logging pipeline.</p>
-          <div class="project-tags">Node.js &nbsp;·&nbsp; OpenTelemetry &nbsp;·&nbsp; Winston &nbsp;·&nbsp; OTLP</div>
-          <a class="project-link" href="https://github.com/Nikhil-Chandra-Paul/nodejs-otel-log-trace-correlation#automated-local-tests">Read the code &amp; run the tests <span class="arrow" aria-hidden="true">↗</span></a>
+          <div class="project-copy">
+            <p class="project-type">Observability / Node.js</p>
+            <h3><a class="project-title" href="https://github.com/Nikhil-Chandra-Paul/nodejs-otel-log-trace-correlation">Logs, meet traces.</a></h3>
+            <p>When a request fails, the trace shows where. The logs explain what happened. This demo connects the two through a custom OTLP transport.</p>
+            <p>Built from scratch. Tested for correlation fields, async context isolation and timestamp encoding. Runs locally without a cloud account.</p>
+            <div class="project-tags">OpenTelemetry · Winston · OTLP</div>
+            <a class="project-link" href="https://github.com/Nikhil-Chandra-Paul/nodejs-otel-log-trace-correlation">Explore the repository <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="diagram" aria-labelledby="flow-caption">
+            <figcaption class="diagram-caption" id="flow-caption">One context. Two signals.</figcaption>
+            <div class="context-node"><small>INCOMING REQUEST</small>Active span context</div>
+            <div class="branches">
+              <div class="signal"><strong>Traces</strong><span>OpenTelemetry SDK<br>OTLP trace exporter</span></div>
+              <div class="signal"><strong>Logs</strong><span>Winston<br>Custom OTLP transport</span></div>
+            </div>
+            <div class="correlation"><code>traceId + spanId</code><p>Shared identifiers connect<br>the log record to its span.</p></div>
+            <div class="source-note">A map of the demo’s export path—not a live dashboard.</div>
+          </figure>
         </article>
+        <details class="transport-detail">
+          <summary>Inside the transport</summary>
+          <pre><code>// otlp-transport.js — dedicated OTLP correlation fields
+traceId: info.trace_id,
+spanId: info.span_id,</code></pre>
+          <p>A focused demo, not a production logging pipeline. Setup, tests and limitations are documented in the repository.</p>
+        </details>
       </section>
 
       <section class="section" id="about" aria-labelledby="experience-title">
-        <h2 class="section-label" id="experience-title"><span aria-hidden="true">02</span> Experience</h2>
-        <ol class="experience">
-          <li>
-            <div class="job-heading"><h3>Booking.com</h3><span class="date">2025 — Present</span></div>
-            <p class="job-role">Platform Engineer</p>
-            <p class="job-description">Kubernetes-based compute, serverless infrastructure and job scheduling. Making platforms easier for engineering teams to use and operate.</p>
-          </li>
-          <li>
-            <div class="job-heading"><h3>Arcesium</h3><span class="date">2022 — 2025</span></div>
-            <p class="job-role">Platform Engineer</p>
-            <p class="job-description">Distributed compute on AWS and Kubernetes, Python backend services, and reliability tooling built around observability and automation.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="section" aria-labelledby="toolbox-title">
-        <h2 class="section-label" id="toolbox-title"><span aria-hidden="true">03</span> Toolbox</h2>
+        <div class="section-heading"><h2 id="experience-title">Behind the code</h2><p class="section-label">Experience &amp; tools</p></div>
+        <div class="about-grid">
+          <p class="about-intro">My work sits between building infrastructure and making it understandable to the people operating it.</p>
+          <ol class="experience">
+            <li>
+              <div class="job-heading"><h3>Booking.com</h3><span class="date">2025 — Present</span></div>
+              <p class="job-role">Platform Engineer</p>
+              <p class="job-description">Kubernetes-based compute, serverless infrastructure and job scheduling. Making platforms easier for engineering teams to use and operate.</p>
+            </li>
+            <li>
+              <div class="job-heading"><h3>Arcesium</h3><span class="date">2022 — 2025</span></div>
+              <p class="job-role">Platform Engineer</p>
+              <p class="job-description">Distributed compute on AWS and Kubernetes, Python backend services, and reliability tooling built around observability and automation.</p>
+            </li>
+          </ol>
+        </div>
         <dl class="stack">
-          <div><dt>Languages</dt><dd>Go, Python, Java</dd></div>
-          <div><dt>Platforms</dt><dd>Kubernetes, Knative, AWS, Linux</dd></div>
-          <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, KEDA, Delta Lake</dd></div>
-          <div><dt>Observability</dt><dd>Grafana, Mimir, OpenTelemetry</dd></div>
+          <div><dt>Languages</dt><dd>Go · Python · Java</dd></div>
+          <div><dt>Platforms</dt><dd>Kubernetes · Knative<br>AWS · Linux</dd></div>
+          <div><dt>Backend</dt><dd>FastAPI · PostgreSQL<br>KEDA · Delta Lake</dd></div>
+          <div><dt>Observability</dt><dd>Grafana · Mimir<br>OpenTelemetry</dd></div>
         </dl>
       </section>
 
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <h2 class="section-label" id="contact-title"><span aria-hidden="true">04</span> Get in touch</h2>
-        <div>
-          <p class="contact-title">Let’s talk systems.</p>
-          <a class="email" href="mailto:nikhilpaul.ncp@gmail.com">nikhilpaul.ncp@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/nikhil-chandra-paul/">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://github.com/Nikhil-Chandra-Paul">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://leetcode.com/nikhil_paul/">LeetCode <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div><p class="section-label">Get in touch</p><h2 class="contact-title" id="contact-title"><a href="mailto:nikhilpaul.ncp@gmail.com">Let’s talk<br>systems<span class="arrow" aria-hidden="true">↗</span></a></h2></div>
+        <div class="contact-links">
+          <a href="mailto:nikhilpaul.ncp@gmail.com">Email <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/nikhil-chandra-paul/">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Nikhil-Chandra-Paul">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://leetcode.com/nikhil_paul/">LeetCode <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
