@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="" />
-  <meta name="author" content="" />
+  <meta name="description" content="Nikhil Bandhanadham — Platform Engineer working on Kubernetes platforms, backend systems and observability." />
+  <meta name="author" content="Nikhil Bandhanadham" />
   <link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900" rel="stylesheet" />
 
-  <title>My Portfolio</title>
+  <title>Nikhil Bandhanadham | Platform Engineer</title>
   <!-- Bootstrap core CSS -->
   <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css"/>
 
@@ -67,14 +67,14 @@
             <a href="#"><img src="assets/images/me1.jpg" alt="" /></a>
           </div>
           <div class="author-content">
-            <h4>Nikhil Paul</h4>
-            <span style="color:rgb(19, 26, 24);font-weight:bold">Site Reliability Engineer</span>
+            <h4>Nikhil Bandhanadham</h4>
+            <span style="color:rgb(19, 26, 24);font-weight:bold">Platform Engineer</span>
           </div>
           <nav class="main-nav" role="navigation">
             <ul class="main-menu">
               <li><a href="#section1">About Me</a></li>
-              <li><a href="#section2">What I’m good at</a></li>
-              <li><a href="#section3">My Work</a></li>
+              <li><a href="#section2">Engineering Focus</a></li>
+              <li><a href="#section3">Selected Project</a></li>
               <li><a href="#section4">Contact Me</a></li>
             </ul>
           </nav>
@@ -90,7 +90,7 @@
         <div class="section-heading">
           <h2>About Me</h2>
           <div class="line-dec"></div>
-          <span>SRE @Arcesium and Python developer.</span>
+          <span>Platform Engineer at Booking.com. Previously at Arcesium.</span>
         </div>
         <div class="left-image-post">
           <div class="row">
@@ -101,15 +101,14 @@
             </div>
             <div class="col-md-6">
               <div class="right-text">
-                <h4>What am I doing now ?</h4>
+                <h4>What I work on</h4>
                 <p>
-                  I am a Site Reliability Engineer at Arcesium.
-                  I've been doing Machine learning and Backend development in Python.
-                  I've fiddled with blockchain and got my hands dirty with it.
-                  Open source enthusiast, I also write articles about emerging tech on my blog.
+                  I work on Kubernetes-based compute platforms, backend services and reliability tooling.
+                  My interests include job scheduling, serverless infrastructure, and making production
+                  systems easier to operate and debug. I work with Go, Python and Java.
                 </p>
                 <div class="white-button">
-                  <a href="https://tecchtonic.blogspot.com/" target="_blank">My Blog</a>
+                  <a href="https://github.com/Nikhil-Chandra-Paul" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </div>
@@ -121,26 +120,26 @@
     <section class="section my-services" data-section="section2">
       <div class="container">
         <div class="section-heading">
-          <h2>What I’m good at?</h2>
+          <h2>Engineering Focus</h2>
         </div>
         <div class="row">
           <div class="col-md-6">
             <div class="service-item">
               <div class="first-service-icon service-icon"></div>
-              <h4>Data Science &amp; ML</h4>
+              <h4>Compute Platforms</h4>
               <p>
-                I've been doing Machine learning from my junior year.
-                I love to play with new Machine learning algorithms and models.
+                Kubernetes, Knative, AWS and Linux. Building and operating compute
+                infrastructure, serverless platforms and job scheduling systems.
               </p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="service-item">
               <div class="second-service-icon service-icon"></div>
-              <h4>backend developer</h4>
+              <h4>Backend &amp; Reliability</h4>
               <p>
-                I also love to bulid deployable products and Machine learning web applications.
-                Skilled with Python backend technologies.
+                Python services with FastAPI and PostgreSQL, event-driven systems,
+                and observability with Grafana, Mimir and OpenTelemetry.
               </p>
             </div>
           </div>
@@ -151,93 +150,26 @@
     <section class="section my-work" data-section="section3">
       <div class="container">
         <div class="section-heading">
-          <h2>My Work</h2>
+          <h2>Selected Project</h2>
           <div class="line-dec"></div>
         </div>
         <div class="row">
-          <div class="isotope-wrapper">
-            <form class="isotope-toolbar">
-              <label><input type="radio" data-type="*" checked="" name="isotope-filter" />
-                <span>All</span></label>
-              <label><input type="radio" data-type="ML"  name="isotope-filter" />
-                <span>Machine Learning</span></label>
-              <label><input type="radio" data-type="WEB" name="isotope-filter" />
-                <span>Web App</span></label>
-            </form>
-            <div class="isotope-box">
-              <div class="isotope-item" data-type="ML">
-                <figure class="snip1321">
-                  <img src="assets/images/mlproject_1.jpg" alt="sq-sample26" />
-                  <figcaption>
-                    <a href="https://github.com/Nikhil-Chandra-Paul/Handwritten-Digits-recognition" target="_blank"><i
-                        class="fa fa-github"></i></a>
-                    <h4>Hand-Written Digits Classification</h4>
-                    <span>with Tensorflow</span>
-                  </figcaption>
-                </figure>
+          <div class="col-md-12">
+            <div class="service-item">
+              <h4>Node.js Log–Trace Correlation</h4>
+              <p>
+                A demo built from scratch to connect application logs with their traces
+                using OpenTelemetry and Winston. Includes a custom OTLP log transport
+                and tests for correlation fields, concurrent async context isolation,
+                and timestamp encoding.
+              </p>
+              <p>
+                The tests run locally without a cloud account. This is a focused demo,
+                not a production logging pipeline; its README documents the limitations.
+              </p>
+              <div class="white-button">
+                <a href="https://github.com/Nikhil-Chandra-Paul/nodejs-otel-log-trace-correlation" target="_blank" rel="noopener noreferrer">View Project &amp; Tests</a>
               </div>
-
-              <div class="isotope-item" data-type="ML">
-                <figure class="snip1321">
-                  <img src="assets/images/mlproject_2.png" alt="sq-sample26" />
-                  <figcaption>
-                    <a href="https://github.com/Nikhil-Chandra-Paul/FacialRecogntion" target="_blank"><i
-                        class="fa fa-github"></i></a>
-                    <h4>Facial Recognition</h4>
-                    <span>With OpenCv</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div class="isotope-item" data-type="ML">
-                <figure class="snip1321">
-                  <img src="assets/images/mlproject_3.jpg" alt="sq-sample26" />
-                  <figcaption>
-                    <a href="https://github.com/Nikhil-Chandra-Paul/Movie-Recommendation-System" target="_blank"><i
-                        class="fa fa-github"></i></a>
-                    <h4>Movie Recommendation</h4>
-                    <span>With Numpy and Pandas</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div class="isotope-item" data-type="WEB">
-                <figure class="snip1321">
-                  <img src="assets/images/webproject_1.jpg" alt="sq-sample26" />
-                  <figcaption>
-                    <a href="https://style-transfer-007.herokuapp.com/" target="_blank"><i
-                        class="fa fa-cloud"></i></a>
-                    <h4>Brushed</h4>
-                    <span>Neural Style Transfer Application</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div class="isotope-item" data-type="WEB">
-                <figure class="snip1321">
-                  <img src="assets/images/webproject_2.jpg" alt="sq-sample26" />
-                  <figcaption>
-                    <a href="https://dictionary-007.herokuapp.com/" target="_blank"><i
-                        class="fa fa-cloud"></i></a>
-                    <h4>Dictionary</h4>
-                    <span>With PyDictionary</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div class="isotope-item" data-type="WEB">
-                <figure class="snip1321">
-                  <img src="assets/images/webproject_3.jpg" alt="sq-sample26" />
-                  <figcaption>
-                    <a href="https://text-utils-07.herokuapp.com/" target="_blank"><i
-                        class="fa fa-cloud"></i></a>
-                    <h4>Text Utils</h4>
-                    <span>With Django</span>
-                  </figcaption>
-                </figure>
-              </div>
-
-
             </div>
           </div>
         </div>
@@ -247,7 +179,7 @@
     <section class="section contact-me" data-section="section4">
       <div class="container">
         <div class="section-heading">
-          <h2>My Social Handles</h2>
+          <h2>Contact &amp; Profiles</h2>
           <div class="social-network">
             <ul class="soial-icons">
               <li>
@@ -270,11 +202,7 @@
                   <img align="center" alt="Email" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.0/icons/gmail.svg" />
                 </a>
               </li>
-              <li>
-                <a href="https://www.instagram.com/nikhil_chandra_paul/" target="_blank">
-                  <img align="center" alt="Instagram" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.0/icons/instagram.svg" />
-                </a>
-              </li>
+
             </ul>
           </div>
         </div>
